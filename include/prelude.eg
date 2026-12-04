@@ -390,8 +390,9 @@ namespace List (
 
     def transpose =
         @"List::transpose ll - transpose a list of lists"
-        [ (cons nil XX) -> nil
-        | XX            -> cons (map head XX) (transpose (map tail XX)) ]
+        [ nil           -> nil
+        | (cons nil XX) -> nil
+        | XX            -> let YY = filter ((/=) nil) XX in cons (map head YY) (transpose (map tail YY)) ]
 
     def any =
         @"List::any p l - checks whether any element of a list satisfies a predicate"
