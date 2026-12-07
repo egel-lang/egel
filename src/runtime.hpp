@@ -1363,20 +1363,24 @@ public:
     }
 
     VMObjectPtr &operator[](const size_t i) {
+        if (i >= (unsigned int) _size) throw std::runtime_error("halp");
         return _array[i];
     }
 
     const VMObjectPtr &operator[](const size_t i) const {
+        if (i >= (unsigned int) _size) throw std::runtime_error("halp");
         return _array[i];
     }
 
     // deprecate
     VMObjectPtr get(unsigned int i) const {
+        if (i >= (unsigned int) _size) throw std::runtime_error("halp");
         return _array[i];
     }
 
     // deprecate
     void set(unsigned int i, const VMObjectPtr &o) {
+        if (i >= (unsigned int) _size) throw std::runtime_error("halp");
         _array[i] = o;
     }
 

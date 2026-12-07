@@ -162,6 +162,10 @@ inline void op_split(VM* vm, VMObjectPtr* a, int x, int y, int z, void** flag) {
     TRACE_JIT(std::cerr << "OP_SPLIT r" << x << ", r" << y << ", r" << z
                         << std::endl);
     auto n = (y - x) + 1;
+    if (a[z]->tag() != VM_OBJECT_ARRAY) {
+        *flag = (void*)false;
+        return;
+    }
     auto a0 = VMObjectArray::cast(a[z]);
     if (((int)a0->size()) != n) {
         *flag = (void*)false;
