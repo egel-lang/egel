@@ -277,6 +277,10 @@ namespace List (
         [ X {} -> none
         | X {(A,B)|XX} -> if X == A then (A,B) else assoc X XX]
 
+    def fetch =
+        @"List::fetch x xx - treat a list of pairs as a function mapping element"
+        [X XX -> snd (assoc X XX)]
+
     def nth =
         @"List::nth n l - nth element of a list"
         [ 0 (cons X XX) -> X
